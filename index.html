@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتبة هِمَم</title>
+<link rel="icon" href="logo2.jpg">
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#050d1f;color:#fff;overflow-x:hidden}
+.ticker{position:relative;z-index:2;background:linear-gradient(90deg,#8a6d14,#e8cf7a,#c9a227,#e8cf7a,#8a6d14);color:#0a1f3d;overflow:hidden;padding:9px 0;font-weight:bold;font-size:14px;box-shadow:0 6px 22px rgba(201,162,39,.35)}
+.ticker div{display:inline-block;white-space:nowrap;padding-left:100%;animation:tick 22s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(100%)}}
+#bg{position:fixed;inset:0;z-index:0}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(110px);opacity:.35;z-index:0;pointer-events:none}
+.g1{background:#c9a227;top:-160px;right:-120px}.g2{background:#1d4e9e;bottom:-180px;left:-120px}
+header{position:relative;z-index:1;text-align:center;padding:34px 16px 20px}
+.logo{width:104px;height:104px;border-radius:50%;border:3px solid #c9a227;object-fit:cover;box-shadow:0 0 0 6px rgba(201,162,39,.15),0 0 45px rgba(201,162,39,.55)}
+h1{margin:14px 0 4px;font-size:42px;background:linear-gradient(90deg,#8a6d14,#f6dd8a,#c9a227,#fff3c4,#8a6d14);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.sub{color:#d8c57a;font-size:15px;letter-spacing:1px}.loc{margin-top:10px;font-size:14px;color:#cdd8ee}
+.share{margin-top:14px;background:linear-gradient(135deg,#e8cf7a,#c9a227);color:#0a1f3d;border:0;padding:10px 22px;border-radius:999px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 22px rgba(201,162,39,.4)}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:10px 16px 110px}
+.print{background:linear-gradient(160deg,rgba(201,162,39,.16),rgba(255,255,255,.04));border:1px solid rgba(201,162,39,.55);border-radius:20px;padding:18px;margin-bottom:16px;backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.print h2{margin:0 0 4px;font-size:20px;color:#f0d47a}
+.print p{margin:0 0 13px;color:#cdd8ee;font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fields input,#custName{width:100%;padding:13px;border:1px solid rgba(201,162,39,.45);border-radius:12px;font-size:15px;outline:none;background:rgba(5,13,31,.55);color:#fff}
+.fields input::placeholder,#custName::placeholder{color:#9fb0cf}
+.fields input:focus,#custName:focus{border-color:#f0d47a;box-shadow:0 0 16px rgba(201,162,39,.35)}
+.print button{width:100%;margin-top:11px;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 10px 26px rgba(37,211,102,.35)}
+#q{width:100%;padding:15px 18px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(255,255,255,.06);backdrop-filter:blur(12px);color:#fff;font-size:16px;outline:none}
+#q::placeholder{color:#9fb0cf}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:16px 2px}
+.tabs button{border:1px solid rgba(201,162,39,.5);background:rgba(255,255,255,.05);color:#e8cf7a;padding:9px 17px;border-radius:999px;font-size:14px;font-weight:bold;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#e8cf7a,#c9a227);color:#0a1f3d}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(201,162,39,.35);border-radius:20px;padding:14px;backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:7px;box-shadow:0 14px 34px rgba(0,0,0,.45);animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.card img,.icon{width:100%;height:112px;object-fit:cover;border-radius:14px}
+.icon{background:rgba(201,162,39,.12);display:flex;align-items:center;justify-content:center;font-size:46px}
+.badge{align-self:flex-start;background:rgba(201,162,39,.18);color:#f0d47a;font-size:12px;font-weight:bold;padding:3px 11px;border-radius:999px;border:1px solid rgba(201,162,39,.4)}
+.card b{font-size:17px;line-height:1.5}.card small{color:#aebdd8;line-height:1.6}
+.price{color:#f0d47a;font-weight:bold;font-size:19px}
+.note{background:rgba(240,212,122,.12);color:#f0d47a;border:1px dashed rgba(201,162,39,.6);border-radius:10px;padding:8px;font-size:13px;font-weight:bold;line-height:1.7}
+.add{background:linear-gradient(135deg,#e8cf7a,#b8911f);color:#0a1f3d;border:0;padding:11px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:auto}
+.add:active{transform:scale(.96)}
+.spark{position:fixed;z-index:40;pointer-events:none;color:#f6dd8a;text-shadow:0 0 12px #c9a227;animation:fly .85s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(220deg) scale(.2);opacity:0}}
+.empty{grid-column:1/-1;text-align:center;color:#9fb0cf;padding:44px}
+footer{position:relative;z-index:1;text-align:center;color:#8fa1c2;padding:6px 20px 110px;font-size:14px;line-height:1.9}
+.nav{position:fixed;bottom:14px;right:14px;left:14px;z-index:5;display:flex;justify-content:space-around;background:rgba(8,20,44,.78);border:1px solid rgba(201,162,39,.45);border-radius:22px;padding:10px 4px;backdrop-filter:blur(16px)}
+.nav button{background:none;border:0;color:#cdd8ee;font-size:12px;font-weight:bold;cursor:pointer;line-height:1.7;position:relative}
+.nav button span{display:block;font-size:21px}.nav button.on{color:#f0d47a}
+#count{position:absolute;top:-4px;left:2px;background:#e63946;color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 4px}
+#count.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.55)}}
+#toast{position:fixed;top:52px;right:50%;transform:translate(50%,-110px);z-index:30;background:#1e7d46;color:#fff;font-weight:bold;padding:13px 24px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .35s;font-size:15px;white-space:nowrap}
+#toast.show{transform:translate(50%,0)}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(3px);z-index:8;opacity:0;visibility:hidden;transition:.35s}
+#shade.open{opacity:1;visibility:visible}
+#drawer{position:fixed;top:0;right:0;bottom:0;z-index:9;width:88%;max-width:390px;background:linear-gradient(180deg,#10295a,#071630);border-left:3px solid #c9a227;box-shadow:-18px 0 50px rgba(0,0,0,.65);padding:22px 18px;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.25,1);overflow:auto}
+#drawer.open{transform:none}
+.cartHead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(201,162,39,.45);padding-bottom:14px;margin-bottom:16px}
+.cartHead h3{margin:0;color:#f0d47a;font-size:23px}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,162,39,.6);background:rgba(201,162,39,.14);color:#f0d47a;font-size:18px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(201,162,39,.35);border-radius:16px;padding:13px;margin-bottom:10px}
+.qty{display:flex;align-items:center;gap:9px;font-weight:bold}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #c9a227;background:rgba(201,162,39,.15);color:#f0d47a;font-size:18px;font-weight:bold;cursor:pointer}
+#custName{margin-top:6px}
+.total{text-align:center;font-size:18px;font-weight:bold;color:#f0d47a;margin:16px 0;line-height:1.9}
+.send{display:block;text-align:center;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:bold;font-size:17px;box-shadow:0 10px 26px rgba(37,211,102,.35)}
+.clear{width:100%;background:none;border:1px solid rgba(230,57,70,.6);color:#ff8a94;padding:12px;border-radius:14px;margin-top:9px;font-size:15px;font-weight:bold;cursor:pointer}
+.close{width:100%;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;padding:12px;border-radius:14px;margin-top:9px;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="ticker"><div>📣 أهلاً بكم في مكتبة هِمَم ✦ ملازم لكل المراحل ✦ سعر الملزمة عند التواصل ✦ تقديمات إلكترونية ✦ قرطاسية ✦ صور فورية ✦ 📍 ذي قار - الغراف - آل صكبان ✦ للطلب واتساب 07822529582</div></div>
+<div id="toast">✓ تمت الإضافة للسلة</div>
+<canvas id="bg"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+<header><img src="logo2.jpg" class="logo"><h1>مكتبة هِمَم</h1>
+<div class="sub">ملازم • تقديمات • قرطاسية • صور</div>
+<div class="loc">📍 ذي قار - الغراف - آل صكبان</div>
+<button class="share" onclick="shareSite()">🔗 مشاركة الموقع</button></header>
+<div class="wrap">
+<div class="print">
+<h2>📚 اطلب طباعة ملزمة خاصة</h2>
+<p>طباعة ملونة، عبّي الخانات وارسل واتساب</p>
+<div class="fields">
+<input id="subj" placeholder="اسم المادة">
+<input id="grade" placeholder="الصف">
+<input id="teacher" placeholder="اسم الأستاذ">
+<input id="copies" type="number" min="1" value="1" placeholder="عدد النسخ">
+</div>
+<button onclick="sendPrint()">إرسال طلب الطباعة واتساب</button>
+</div>
+<input id="q" placeholder="🔍 ابحث عن ملزمة أو مادة...">
+<div class="tabs">
+<button class="on" onclick="f('all',this)">الكل</button>
+<button onclick="f('ملازم',this)">الملازم</button>
+<button onclick="f('تقديمات',this)">التقديمات</button>
+<button onclick="f('قرطاسية',this)">القرطاسية</button>
+<button onclick="f('الصور',this)">الصور</button>
+</div>
+<div id="list"><div class="empty">جاري التحميل...</div></div>
+</div>
+<footer>مكتبة هِمَم ©<br>📍 ذي قار - الغراف - آل صكبان</footer>
+<nav class="nav">
+<button class="on" onclick="f('all',this)"><span>🏠</span>الرئيسية</button>
+<button onclick="f('ملازم',this)"><span>📚</span>الملازم</button>
+<button onclick="openCart()"><span>🛒</span>السلة<i id="count">0</i></button>
+<button onclick="f('قرطاسية',this)"><span>✏️</span>قرطاسية</button>
+<button onclick="location.href='https://wa.me/9647822529582?text='+encodeURIComponent('مرحباً، عندي استفسار')"><span>💬</span>واتساب</button>
+</nav>
+<div id="shade" onclick="closeCart()"></div>
+<aside id="drawer">
+<div class="cartHead"><h3>🛒 سلة الطلبات</h3><button class="x" onclick="closeCart()">✕</button></div>
+<div id="rows"></div>
+<input id="custName" placeholder="✍️ اكتب اسمك (اختياري)">
+<div class="total" id="total"></div>
+<a class="send" id="send" href="#">إرسال الطلب واتساب</a>
+<button class="clear" onclick="clearCart()">🧹 تفريغ السلة</button>
+<button class="close" onclick="closeCart()">متابعة التسوق</button>
+</aside>
+<script>
+let items=[],c="all",cart=JSON.parse(localStorage.getItem("cart2")||"{}");
+let icons={"ملازم":"📚","تقديمات":"📝","قرطاسية":"✏️","الصور":"🖼️"};
+function parse(t){let r=[],row=[],v="",q=false;for(let i=0;i<t.length;i++){let ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=ch}else if(ch=='"')q=true;else if(ch==","){row.push(v);v=""}else if(ch=="\n"){row.push(v);r.push(row);row=[];v=""}else if(ch!="\r")v+=ch}row.push(v);r.push(row);return r}
+function num(s){return parseInt((s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,""))||0}
+function show(){let q=document.getElementById("q").value.trim();let a=items.map((x,i)=>[x,i]).filter(([x])=>(c=="all"||x[0]==c)&&(x[1]+x[2]).includes(q));document.getElementById("list").innerHTML=a.length?a.map(([x,i],j)=>'<div class="card" style="animation-delay:'+(j*0.06)+'s">'+(x[4]?'<img src="'+x[4]+'">':'<div class="icon">'+(icons[x[0]]||"📦")+'</div>')+'<span class="badge">'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small>'+(x[0]=="ملازم"?'<div class="note">💡 سعر الملزمة عند التواصل</div>':'<div class="price">'+x[3]+' د.ع</div>')+'<button class="add" onclick="add('+i+',this)">🛒 أضف للسلة</button></div>').join(""):'<div class="empty">لا توجد مواد هنا بعد</div>'}
+function f(v,b){c=v;document.querySelectorAll(".tabs button,.nav button").forEach(x=>x.classList.remove("on"));if(b)b.classList.add("on");show();window.scrollTo({top:0,behavior:"smooth"})}
+let toastTimer;
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1600)}
+function save(){localStorage.setItem("cart2",JSON.stringify(cart));let n=Object.values(cart).reduce((a,b)=>a+b,0);let e=document.getElementById("count");e.textContent=n;e.style.display=n?"flex":"none"}
+function burst(btn){let r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<22;i++){let s=document.createElement("span");s.className="spark";s.textContent=["✦","★","✧","●"][i%4];s.style.left=cx+"px";s.style.top=cy+"px";s.style.fontSize=(10+Math.random()*16)+"px";let a=Math.random()*Math.PI*2,d=55+Math.random()*95;s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d-45+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+function add(i,btn){cart[i]=(cart[i]||0)+1;save();burst(btn);if(navigator.vibrate)navigator.vibrate(35);let e=document.getElementById("count");e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");toast("✓ تمت الإضافة للسلة: "+items[i][1])}
+function ch(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];save();renderCart()}
+function clearCart(){cart={};save();renderCart();toast("🧹 فرغت السلة")}
+function sendPrint(){let s=document.getElementById("subj").value.trim(),g=document.getElementById("grade").value.trim(),t=document.getElementById("teacher").value.trim(),n=document.getElementById("copies").value||1;if(!s||!g||!t){toast("✍️ اكتب المادة والصف واسم الأستاذ");return}let name=document.getElementById("custName").value.trim();let msg="مرحباً مكتبة هِمَم"+(name?"، أني "+name:"")+"، أريد طباعة ملزمة خاصة (ملون):\nالمادة: "+s+"\nالصف: "+g+"\nالأستاذ: "+t+"\nعدد النسخ: "+n;location.href="https://wa.me/9647822529582?text="+encodeURIComponent(msg)}
+function renderCart(){let keys=Object.keys(cart).filter(k=>items[k]);let r=document.getElementById("rows");if(!keys.length){r.innerHTML='<div class="empty">السلة فارغة، أضف مواد أولاً</div>';document.getElementById("total").innerHTML="";document.getElementById("send").style.display="none";return}document.getElementById("send").style.display="block";let total=0,lines=[],has=false;r.innerHTML=keys.map(k=>{let x=items[k],p=x[0]=="ملازم"?0:num(x[3]);if(x[0]=="ملازم")has=true;total+=p*cart[k];lines.push("- "+x[1]+" × "+cart[k]+(p?" = "+(p*cart[k]).toLocaleString()+" دينار":" (سعر الملزمة عند التواصل)"));return '<div class="row"><div><b>'+x[1]+'</b><br><small style="color:#f0d47a">'+(p?x[3]+" د.ع":"💡 سعر الملزمة عند التواصل")+'</small></div><div class="qty"><button onclick="ch('+k+',1)">+</button>'+cart[k]+'<button onclick="ch('+k+',-1)">−</button></div></div>'}).join("");document.getElementById("total").innerHTML="مجموع المواد المسعرة: "+total.toLocaleString()+" دينار"+(has?'<div class="note" style="margin-top:8px">💡 سعر الملزمة عند التواصل، وما محسوب بالمجموع</div>':"");let name=document.getElementById("custName").value.trim();localStorage.setItem("himamName",name);let m="مرحباً مكتبة هِمَم"+(name?"، أني "+name:"")+"، أريد أطلب:\n"+lines.join("\n")+"\nمجموع المواد المسعرة: "+total.toLocaleString()+" دينار"+(has?"\nملاحظة: سعر الملزمة عند التواصل":"");document.getElementById("send").href="https://wa.me/9647822529582?text="+encodeURIComponent(m)}
+function openCart(){renderCart();document.getElementById("drawer").classList.add("open");document.getElementById("shade").classList.add("open")}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("shade").classList.remove("open")}
+function shareSite(){if(navigator.share)navigator.share({title:"مكتبة هِمَم",text:"موقع مكتبة هِمَم للملازم والقرطاسية",url:location.href});else{navigator.clipboard.writeText(location.href);toast("✓ تم نسخ رابط الموقع")}}
+document.getElementById("q").oninput=show;
+document.getElementById("custName").value=localStorage.getItem("himamName")||"";
+document.getElementById("custName").oninput=renderCart;
+save();
+fetch("https://docs.google.com/spreadsheets/d/1-nggPMkyo-mTyG80G2AUn6WRN-xmAjajTBPWGu-kQeQ/gviz/tq?tqx=out:csv").then(r=>r.text()).then(t=>{items=parse(t).slice(1).filter(x=>x[1]).map(x=>[x[0].trim(),x[1].trim(),(x[2]||"").trim(),(x[3]||"").trim(),(x[4]||"").trim()]);show()});
+let cv=document.getElementById("bg"),ctx=cv.getContext("2d"),ps=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+for(let i=0;i<70;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.4,s:Math.random()*.45+.12,o:Math.random()*.7+.2});
+(function loop(){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle="rgba(240,212,122,"+p.o+")";ctx.fill();p.y-=p.s;if(p.y<-4){p.y=cv.height+4;p.x=Math.random()*cv.width}});requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
