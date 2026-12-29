@@ -1,10 +1,16 @@
-<!DOCTYPE html>
+<!<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>مكتبة هِمَم</title>
 <link rel="icon" href="logo2.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050d1f">
+<link rel="apple-touch-icon" href="logo2.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="هِمَم">
 <style>
 *{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#050d1f;color:#fff;overflow-x:hidden}
@@ -19,8 +25,21 @@ header{position:relative;z-index:1;text-align:center;padding:34px 16px 20px}
 h1{margin:14px 0 4px;font-size:42px;background:linear-gradient(90deg,#8a6d14,#f6dd8a,#c9a227,#fff3c4,#8a6d14);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
 @keyframes shine{to{background-position:200% 0}}
 .sub{color:#d8c57a;font-size:15px;letter-spacing:1px}.loc{margin-top:10px;font-size:14px;color:#cdd8ee}
+.locBtns{margin-top:13px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.locBtns a{text-decoration:none;font-weight:bold;font-size:15px;padding:11px 22px;border-radius:999px}
+.mapBtn{background:linear-gradient(135deg,#e8cf7a,#c9a227);color:#0a1f3d;box-shadow:0 8px 22px rgba(201,162,39,.4)}
+.waBtn{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.35)}
 .share{margin-top:14px;background:linear-gradient(135deg,#e8cf7a,#c9a227);color:#0a1f3d;border:0;padding:10px 22px;border-radius:999px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 22px rgba(201,162,39,.4)}
+#installBtn{margin-top:14px;margin-right:8px;background:rgba(255,255,255,.08);color:#f0d47a;border:1px solid rgba(201,162,39,.65);padding:10px 22px;border-radius:999px;font-weight:bold;font-size:15px;cursor:pointer;backdrop-filter:blur(10px)}
+.designBadge{margin:14px auto 0;display:inline-block;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.65);color:#f6dd8a;padding:7px 18px;border-radius:999px;font-size:13px;font-weight:bold;box-shadow:0 0 20px rgba(201,162,39,.25)}
 .wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:10px 16px 110px}
+.catsTitle{text-align:center;color:#f0d47a;font-size:19px;font-weight:bold;margin:4px 0 13px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.cat{background:linear-gradient(160deg,rgba(201,162,39,.20),rgba(255,255,255,.04));border:1px solid rgba(201,162,39,.55);border-radius:20px;padding:20px 10px;text-align:center;color:#fff;cursor:pointer;backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(0,0,0,.45);animation:up .6s both}
+.cat:active{transform:scale(.96)}
+.cat span{display:block;font-size:40px;margin-bottom:8px}
+.cat b{font-size:18px;color:#f6dd8a}
+.cat small{display:block;margin-top:5px;color:#aebdd8;font-size:13px}
 .print{background:linear-gradient(160deg,rgba(201,162,39,.16),rgba(255,255,255,.04));border:1px solid rgba(201,162,39,.55);border-radius:20px;padding:18px;margin-bottom:16px;backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .print h2{margin:0 0 4px;font-size:20px;color:#f0d47a}
 .print p{margin:0 0 13px;color:#cdd8ee;font-size:14px}
@@ -29,6 +48,7 @@ h1{margin:14px 0 4px;font-size:42px;background:linear-gradient(90deg,#8a6d14,#f6
 .fields input::placeholder,#custName::placeholder{color:#9fb0cf}
 .fields input:focus,#custName:focus{border-color:#f0d47a;box-shadow:0 0 16px rgba(201,162,39,.35)}
 .print button{width:100%;margin-top:11px;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 10px 26px rgba(37,211,102,.35)}
+.print .fileBtn{background:linear-gradient(135deg,#e8cf7a,#b8911f);color:#0a1f3d;box-shadow:0 10px 26px rgba(201,162,39,.35)}
 #q{width:100%;padding:15px 18px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(255,255,255,.06);backdrop-filter:blur(12px);color:#fff;font-size:16px;outline:none}
 #q::placeholder{color:#9fb0cf}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:16px 2px}
@@ -43,15 +63,21 @@ h1{margin:14px 0 4px;font-size:42px;background:linear-gradient(90deg,#8a6d14,#f6
 .card b{font-size:17px;line-height:1.5}.card small{color:#aebdd8;line-height:1.6}
 .price{color:#f0d47a;font-weight:bold;font-size:19px}
 .note{background:rgba(240,212,122,.12);color:#f0d47a;border:1px dashed rgba(201,162,39,.6);border-radius:10px;padding:8px;font-size:13px;font-weight:bold;line-height:1.7}
+.here{background:rgba(37,211,102,.12);color:#7be8a8;border:1px dashed rgba(37,211,102,.55);border-radius:10px;padding:8px;font-size:13px;font-weight:bold;line-height:1.7}
 .add{background:linear-gradient(135deg,#e8cf7a,#b8911f);color:#0a1f3d;border:0;padding:11px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:auto}
-.add:active{transform:scale(.96)}
+.ask{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;border:0;padding:11px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:auto;box-shadow:0 8px 20px rgba(37,211,102,.3)}
+.add:active,.ask:active{transform:scale(.96)}
 .spark{position:fixed;z-index:40;pointer-events:none;color:#f6dd8a;text-shadow:0 0 12px #c9a227;animation:fly .85s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(220deg) scale(.2);opacity:0}}
-.empty{grid-column:1/-1;text-align:center;color:#9fb0cf;padding:44px}
+.flyItem{position:fixed;z-index:999;pointer-events:none;display:flex;align-items:center;justify-content:center;background:rgba(10,31,61,.92);border:2px solid #c9a227;border-radius:50%;font-size:34px;box-shadow:0 0 30px rgba(201,162,39,.7);transition:all .85s cubic-bezier(.5,-0.1,.3,1)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:1000}
+.empty{grid-column:1/-1;text-align:center;color:#9fb0cf;padding:44px;font-size:16px;line-height:1.9}
 footer{position:relative;z-index:1;text-align:center;color:#8fa1c2;padding:6px 20px 110px;font-size:14px;line-height:1.9}
+.credit{margin-top:12px;padding-top:12px;border-top:1px solid rgba(201,162,39,.35);color:#f0d47a;font-weight:bold;font-size:15px}
 .nav{position:fixed;bottom:14px;right:14px;left:14px;z-index:5;display:flex;justify-content:space-around;background:rgba(8,20,44,.78);border:1px solid rgba(201,162,39,.45);border-radius:22px;padding:10px 4px;backdrop-filter:blur(16px)}
-.nav button{background:none;border:0;color:#cdd8ee;font-size:12px;font-weight:bold;cursor:pointer;line-height:1.7;position:relative}
+.nav button{background:none;border:0;color:#cdd8ee;font-size:12px;font-weight:bold;cursor:pointer;line-height:1.7;position:relative;transition:transform .2s}
 .nav button span{display:block;font-size:21px}.nav button.on{color:#f0d47a}
+.nav button.bump{transform:scale(1.3) rotate(-4deg)}
 #count{position:absolute;top:-4px;left:2px;background:#e63946;color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 4px}
 #count.pop{animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.55)}}
@@ -75,17 +101,32 @@ footer{position:relative;z-index:1;text-align:center;color:#8fa1c2;padding:6px 2
 </style>
 </head>
 <body>
-<div class="ticker"><div>📣 أهلاً بكم في مكتبة هِمَم ✦ ملازم لكل المراحل ✦ سعر الملزمة عند التواصل ✦ تقديمات إلكترونية ✦ قرطاسية ✦ صور فورية ✦ 📍 ذي قار - الغراف - آل صكبان ✦ للطلب واتساب 07822529582</div></div>
+<canvas id="confetti"></canvas>
+<div class="ticker"><div>📣 أهلاً بكم في مكتبة هِمَم ✦ ملازم لكل المراحل ✦ كتب وروايات ✦ سعر الملزمة عند التواصل ✦ تقديمات إلكترونية ✦ قرطاسية ✦ صور فورية ✦ 📍 ذي قار - الغراف - آل صكبان ✦ للطلب واتساب 07822529582</div></div>
 <div id="toast">✓ تمت الإضافة للسلة</div>
 <canvas id="bg"></canvas><div class="glow g1"></div><div class="glow g2"></div>
 <header><img src="logo2.jpg" class="logo"><h1>مكتبة هِمَم</h1>
-<div class="sub">ملازم • تقديمات • قرطاسية • صور</div>
+<div class="sub">ملازم • كتب وروايات • تقديمات • قرطاسية • صور</div>
 <div class="loc">📍 ذي قار - الغراف - آل صكبان</div>
-<button class="share" onclick="shareSite()">🔗 مشاركة الموقع</button></header>
+<div class="locBtns">
+<a class="mapBtn" href="https://maps.app.goo.gl/eLSUWz18dRTcKEQo9?g_st=ic" target="_blank">📍 موقع المحل</a>
+<a class="waBtn" href="https://wa.me/9647822529582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1">💬 واتساب: 07822529582</a>
+</div>
+<button class="share" onclick="shareSite()">🔗 مشاركة الموقع</button><button id="installBtn">📲 ثبّت التطبيق</button>
+<br><div class="designBadge">✨ تصميم المهندس علي سمير</div></header>
 <div class="wrap">
-<div class="print">
+<div class="catsTitle">✨ اختر القسم</div>
+<div class="cats">
+<button class="cat" onclick="f('ملازم')"><span>📚</span><b>الملازم</b><small>لكل المراحل</small></button>
+<button class="cat" onclick="f('تقديمات')" style="animation-delay:.07s"><span>📝</span><b>التقديمات</b><small>تقديمات إلكترونية</small></button>
+<button class="cat" onclick="f('قرطاسية')" style="animation-delay:.14s"><span>✏️</span><b>القرطاسية</b><small>أدوات ومستلزمات</small></button>
+<button class="cat" onclick="f('الصور')" style="animation-delay:.21s"><span>🖼️</span><b>الصور</b><small>صور فورية</small></button>
+<button class="cat" onclick="f('كتب')" style="animation-delay:.25s"><span>📖</span><b>الكتب والروايات</b><small>لمؤلفين وكتّاب</small></button>
+<button class="cat" onclick="document.getElementById('printBox').scrollIntoView({behavior:'smooth'})" style="animation-delay:.28s"><span>📎</span><b>إرسال ملف</b><small>للطباعة</small></button>
+</div>
+<div class="print" id="printBox">
 <h2>📚 اطلب طباعة ملزمة خاصة</h2>
-<p>طباعة ملونة، عبّي الخانات وارسل واتساب</p>
+<p>طباعة ملونة، عبّي الخانات وارسل واتساب، أو ارسل ملفك مباشرة</p>
 <div class="fields">
 <input id="subj" placeholder="اسم المادة">
 <input id="grade" placeholder="الصف">
@@ -93,23 +134,26 @@ footer{position:relative;z-index:1;text-align:center;color:#8fa1c2;padding:6px 2
 <input id="copies" type="number" min="1" value="1" placeholder="عدد النسخ">
 </div>
 <button onclick="sendPrint()">إرسال طلب الطباعة واتساب</button>
+<button class="fileBtn" onclick="sendFileWhatsApp()">📎 إرسال ملف للطباعة</button>
 </div>
-<input id="q" placeholder="🔍 ابحث عن ملزمة أو مادة...">
-<div class="tabs">
-<button class="on" onclick="f('all',this)">الكل</button>
-<button onclick="f('ملازم',this)">الملازم</button>
-<button onclick="f('تقديمات',this)">التقديمات</button>
-<button onclick="f('قرطاسية',this)">القرطاسية</button>
-<button onclick="f('الصور',this)">الصور</button>
+<input id="q" placeholder="🔍 اختر قسم أولاً وبعدين ابحث...">
+<div class="tabs" id="tabs">
+<button data-cat="ملازم" onclick="f('ملازم',this)">الملازم</button>
+<button data-cat="تقديمات" onclick="f('تقديمات',this)">التقديمات</button>
+<button data-cat="قرطاسية" onclick="f('قرطاسية',this)">القرطاسية</button>
+<button data-cat="الصور" onclick="f('الصور',this)">الصور</button>
+<button data-cat="كتب" onclick="f('كتب',this)">الكتب والروايات</button>
 </div>
-<div id="list"><div class="empty">جاري التحميل...</div></div>
+<div id="list"><div class="empty">👆 اختر قسم من فوك<br>حتى تطلع مواده هنا</div></div>
 </div>
-<footer>مكتبة هِمَم ©<br>📍 ذي قار - الغراف - آل صكبان</footer>
+<footer>مكتبة هِمَم ©<br>📍 ذي قار - الغراف - آل صكبان<br>💬 واتساب: 07822529582
+<div class="credit">✨ الموقع من تصميم المهندس علي سمير</div>
+</footer>
 <nav class="nav">
-<button class="on" onclick="f('all',this)"><span>🏠</span>الرئيسية</button>
-<button onclick="f('ملازم',this)"><span>📚</span>الملازم</button>
-<button onclick="openCart()"><span>🛒</span>السلة<i id="count">0</i></button>
-<button onclick="f('قرطاسية',this)"><span>✏️</span>قرطاسية</button>
+<button class="on" onclick="goHome(this)"><span>🏠</span>الأقسام</button>
+<button data-cat="ملازم" onclick="f('ملازم',this)"><span>📚</span>الملازم</button>
+<button id="cartNavBtn" onclick="openCart()"><span>🛒</span>السلة<i id="count">0</i></button>
+<button data-cat="كتب" onclick="f('كتب',this)"><span>📖</span>الكتب والروايات</button>
 <button onclick="location.href='https://wa.me/9647822529582?text='+encodeURIComponent('مرحباً، عندي استفسار')"><span>💬</span>واتساب</button>
 </nav>
 <div id="shade" onclick="closeCart()"></div>
@@ -118,38 +162,60 @@ footer{position:relative;z-index:1;text-align:center;color:#8fa1c2;padding:6px 2
 <div id="rows"></div>
 <input id="custName" placeholder="✍️ اكتب اسمك (اختياري)">
 <div class="total" id="total"></div>
-<a class="send" id="send" href="#">إرسال الطلب واتساب</a>
+<a class="send" id="send" href="#" onclick="successSound();confettiBlast(150)">إرسال الطلب واتساب</a>
 <button class="clear" onclick="clearCart()">🧹 تفريغ السلة</button>
 <button class="close" onclick="closeCart()">متابعة التسوق</button>
 </aside>
 <script>
-let items=[],c="all",cart=JSON.parse(localStorage.getItem("cart2")||"{}");
-let icons={"ملازم":"📚","تقديمات":"📝","قرطاسية":"✏️","الصور":"🖼️"};
+let audioCtx=null;
+function tone(freq,start,dur,vol){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state=="suspended")audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.setValueAtTime(freq,audioCtx.currentTime+start);o.frequency.exponentialRampToValueAtTime(freq*1.6,audioCtx.currentTime+start+dur);g.gain.setValueAtTime(vol,audioCtx.currentTime+start);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+start+dur);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+start);o.stop(audioCtx.currentTime+start+dur)}catch(e){}}
+function popSound(){tone(520,0,0.14,0.35)}
+function landSound(){tone(880,0,0.12,0.3);tone(1320,0.07,0.16,0.25)}
+function successSound(){tone(660,0,0.16,0.32);tone(880,0.12,0.16,0.32);tone(1320,0.24,0.28,0.32)}
+let items=[],c="",cart=JSON.parse(localStorage.getItem("cart2")||"{}");
+let icons={"ملازم":"📚","تقديمات":"📝","قرطاسية":"✏️","الصور":"🖼️","كتب":"📖"};
 function parse(t){let r=[],row=[],v="",q=false;for(let i=0;i<t.length;i++){let ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=ch}else if(ch=='"')q=true;else if(ch==","){row.push(v);v=""}else if(ch=="\n"){row.push(v);r.push(row);row=[];v=""}else if(ch!="\r")v+=ch}row.push(v);r.push(row);return r}
 function num(s){return parseInt((s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,""))||0}
-function show(){let q=document.getElementById("q").value.trim();let a=items.map((x,i)=>[x,i]).filter(([x])=>(c=="all"||x[0]==c)&&(x[1]+x[2]).includes(q));document.getElementById("list").innerHTML=a.length?a.map(([x,i],j)=>'<div class="card" style="animation-delay:'+(j*0.06)+'s">'+(x[4]?'<img src="'+x[4]+'">':'<div class="icon">'+(icons[x[0]]||"📦")+'</div>')+'<span class="badge">'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small>'+(x[0]=="ملازم"?'<div class="note">💡 سعر الملزمة عند التواصل</div>':'<div class="price">'+x[3]+' د.ع</div>')+'<button class="add" onclick="add('+i+',this)">🛒 أضف للسلة</button></div>').join(""):'<div class="empty">لا توجد مواد هنا بعد</div>'}
-function f(v,b){c=v;document.querySelectorAll(".tabs button,.nav button").forEach(x=>x.classList.remove("on"));if(b)b.classList.add("on");show();window.scrollTo({top:0,behavior:"smooth"})}
+function show(){if(!c){document.getElementById("list").innerHTML='<div class="empty">👆 اختر قسم من فوك<br>حتى تطلع مواده هنا</div>';return}let q=document.getElementById("q").value.trim();let a=items.map((x,i)=>[x,i]).filter(([x])=>x[0]==c&&(x[1]+x[2]).includes(q));document.getElementById("list").innerHTML=a.length?a.map(([x,i],j)=>{let here=x[0]=="تقديمات"||x[0]=="الصور"||x[0]=="كتب";return '<div class="card" style="animation-delay:'+(j*0.06)+'s">'+(x[4]?'<img src="'+x[4]+'">':'<div class="icon">'+(icons[x[0]]||"📦")+'</div>')+'<span class="badge">'+(x[0]=="كتب"?"الكتب والروايات":x[0])+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small>'+(x[0]=="ملازم"?'<div class="note">💡 سعر الملزمة عند التواصل</div>':'<div class="price">'+x[3]+' د.ع</div>')+(here?'<div class="here">📍 متوفر بالمكتبة</div><button class="ask" onclick="ask('+i+')">'+(x[0]=="تقديمات"?"💬 احجز تقديمك واتساب":x[0]=="كتب"?"📖 احجز نسختك واتساب":"📸 احجز صورك واتساب")+'</button>':'<button class="add" onclick="add('+i+',this)">🛒 أضف للسلة</button>')+'</div>'}).join(""):'<div class="empty">لا توجد مواد بهذا القسم بعد</div>'}
+function ask(i){let x=items[i];let name=document.getElementById("custName").value.trim();let msg="مرحباً مكتبة هِمَم"+(name?"، أني "+name:"")+(x[0]=="تقديمات"?"، أريد أحجز تقديم: ":x[0]=="كتب"?"، أريد أحجز نسخة من كتاب: ":"، أريد أحجز صور: ")+x[1]+(x[3]?"\nالسعر: "+x[3]+" دينار":"")+(x[0]=="تقديمات"?"\nشنو المستمسكات المطلوبة؟ وشوكت أجي؟":x[0]=="كتب"?"\nمتوفرة نسخة؟ وشوكت أجي آخذها؟":"\nشوكت أجي للمكتبة؟");location.href="https://wa.me/9647822529582?text="+encodeURIComponent(msg)}
+function f(v,b){c=v;document.getElementById("q").placeholder="🔍 ابحث بقسم "+(v=="كتب"?"الكتب والروايات":v)+"...";document.querySelectorAll(".tabs button,.nav button").forEach(x=>x.classList.toggle("on",x.dataset.cat==v));show();document.getElementById("q").scrollIntoView({behavior:"smooth",block:"start"})}
+function goHome(b){c="";document.getElementById("q").value="";document.getElementById("q").placeholder="🔍 اختر قسم أولاً وبعدين ابحث...";document.querySelectorAll(".tabs button,.nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");show();window.scrollTo({top:0,behavior:"smooth"})}
 let toastTimer;
 function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1600)}
 function save(){localStorage.setItem("cart2",JSON.stringify(cart));let n=Object.values(cart).reduce((a,b)=>a+b,0);let e=document.getElementById("count");e.textContent=n;e.style.display=n?"flex":"none"}
 function burst(btn){let r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<22;i++){let s=document.createElement("span");s.className="spark";s.textContent=["✦","★","✧","●"][i%4];s.style.left=cx+"px";s.style.top=cy+"px";s.style.fontSize=(10+Math.random()*16)+"px";let a=Math.random()*Math.PI*2,d=55+Math.random()*95;s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d-45+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
-function add(i,btn){cart[i]=(cart[i]||0)+1;save();burst(btn);if(navigator.vibrate)navigator.vibrate(35);let e=document.getElementById("count");e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");toast("✓ تمت الإضافة للسلة: "+items[i][1])}
+function flyToCart(btn,emoji){let card=btn.closest(".card");let src=card.querySelector("img,.icon");let r=src.getBoundingClientRect();let target=document.getElementById("cartNavBtn");let t=target.getBoundingClientRect();let el=document.createElement("div");el.className="flyItem";el.textContent=emoji;el.style.left=r.left+"px";el.style.top=r.top+"px";el.style.width=r.width+"px";el.style.height=r.height+"px";document.body.appendChild(el);requestAnimationFrame(()=>{el.style.left=(t.left+t.width/2-22)+"px";el.style.top=(t.top+t.height/2-22)+"px";el.style.width="44px";el.style.height="44px";el.style.fontSize="20px";el.style.opacity="0.35";el.style.transform="rotate(360deg)"});setTimeout(()=>{el.remove();target.classList.add("bump");landSound();confettiBlast(45);setTimeout(()=>target.classList.remove("bump"),280)},880)}
+function confettiBlast(n){n=n||120;let cv=document.getElementById("confetti");cv.width=innerWidth;cv.height=innerHeight;let cx=cv.getContext("2d");let colors=["#c9a227","#f6dd8a","#25d366","#e74c3c","#3498db","#f39c12","#9b59b6","#ffffff"];let parts=[];for(let i=0;i<n;i++){parts.push({x:innerWidth/2,y:innerHeight-90,vx:(Math.random()-0.5)*17,vy:-Math.random()*15-6,s:Math.random()*8+4,c:colors[i%colors.length],r:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3})}let start=Date.now();function frame(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.35;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);cx.restore()});if(Date.now()-start<1900)requestAnimationFrame(frame);else cx.clearRect(0,0,cv.width,cv.height)}frame()}
+function add(i,btn){cart[i]=(cart[i]||0)+1;save();popSound();burst(btn);flyToCart(btn,icons[items[i][0]]||"📦");if(navigator.vibrate)navigator.vibrate(35);let e=document.getElementById("count");e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");toast("✓ تمت الإضافة للسلة: "+items[i][1])}
 function ch(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];save();renderCart()}
 function clearCart(){cart={};save();renderCart();toast("🧹 فرغت السلة")}
-function sendPrint(){let s=document.getElementById("subj").value.trim(),g=document.getElementById("grade").value.trim(),t=document.getElementById("teacher").value.trim(),n=document.getElementById("copies").value||1;if(!s||!g||!t){toast("✍️ اكتب المادة والصف واسم الأستاذ");return}let name=document.getElementById("custName").value.trim();let msg="مرحباً مكتبة هِمَم"+(name?"، أني "+name:"")+"، أريد طباعة ملزمة خاصة (ملون):\nالمادة: "+s+"\nالصف: "+g+"\nالأستاذ: "+t+"\nعدد النسخ: "+n;location.href="https://wa.me/9647822529582?text="+encodeURIComponent(msg)}
-function renderCart(){let keys=Object.keys(cart).filter(k=>items[k]);let r=document.getElementById("rows");if(!keys.length){r.innerHTML='<div class="empty">السلة فارغة، أضف مواد أولاً</div>';document.getElementById("total").innerHTML="";document.getElementById("send").style.display="none";return}document.getElementById("send").style.display="block";let total=0,lines=[],has=false;r.innerHTML=keys.map(k=>{let x=items[k],p=x[0]=="ملازم"?0:num(x[3]);if(x[0]=="ملازم")has=true;total+=p*cart[k];lines.push("- "+x[1]+" × "+cart[k]+(p?" = "+(p*cart[k]).toLocaleString()+" دينار":" (سعر الملزمة عند التواصل)"));return '<div class="row"><div><b>'+x[1]+'</b><br><small style="color:#f0d47a">'+(p?x[3]+" د.ع":"💡 سعر الملزمة عند التواصل")+'</small></div><div class="qty"><button onclick="ch('+k+',1)">+</button>'+cart[k]+'<button onclick="ch('+k+',-1)">−</button></div></div>'}).join("");document.getElementById("total").innerHTML="مجموع المواد المسعرة: "+total.toLocaleString()+" دينار"+(has?'<div class="note" style="margin-top:8px">💡 سعر الملزمة عند التواصل، وما محسوب بالمجموع</div>':"");let name=document.getElementById("custName").value.trim();localStorage.setItem("himamName",name);let m="مرحباً مكتبة هِمَم"+(name?"، أني "+name:"")+"، أريد أطلب:\n"+lines.join("\n")+"\nمجموع المواد المسعرة: "+total.toLocaleString()+" دينار"+(has?"\nملاحظة: سعر الملزمة عند التواصل":"");document.getElementById("send").href="https://wa.me/9647822529582?text="+encodeURIComponent(m)}
+function printMsg(){let s=document.getElementById("subj").value.trim(),g=document.getElementById("grade").value.trim(),t=document.getElementById("teacher").value.trim(),n=document.getElementById("copies").value||1;let name=document.getElementById("custName").value.trim();let msg="مرحباً مكتبة هِمَم"+(name?"، أني "+name:"")+"، أريد طباعة ملف (ملون)";if(s)msg+="\nالمادة: "+s;if(g)msg+="\nالصف: "+g;if(t)msg+="\nالأستاذ: "+t;msg+="\nعدد النسخ: "+n;return msg}
+function sendPrint(){let s=document.getElementById("subj").value.trim(),g=document.getElementById("grade").value.trim(),t=document.getElementById("teacher").value.trim();if(!s||!g||!t){toast("✍️ اكتب المادة والصف واسم الأستاذ");return}successSound();confettiBlast(120);location.href="https://wa.me/9647822529582?text="+encodeURIComponent(printMsg().replace("طباعة ملف","طباعة ملزمة خاصة"))}
+function sendFileWhatsApp(){let msg=printMsg()+"\n📎 راح ارفق الملف هسه من علامة المشبك";location.href="https://wa.me/9647822529582?text="+encodeURIComponent(msg)}
+function renderCart(){let keys=Object.keys(cart).filter(k=>items[k]&&(items[k][0]=="ملازم"||items[k][0]=="قرطاسية"));let r=document.getElementById("rows");if(!keys.length){r.innerHTML='<div class="empty">السلة فارغة، أضف مواد أولاً</div>';document.getElementById("total").innerHTML="";document.getElementById("send").style.display="none";return}document.getElementById("send").style.display="block";let total=0,lines=[],has=false;r.innerHTML=keys.map(k=>{let x=items[k],p=x[0]=="ملازم"?0:num(x[3]);if(x[0]=="ملازم")has=true;total+=p*cart[k];lines.push("- "+x[1]+" × "+cart[k]+(p?" = "+(p*cart[k]).toLocaleString()+" دينار":" (سعر الملزمة عند التواصل)"));return '<div class="row"><div><b>'+x[1]+'</b><br><small style="color:#f0d47a">'+(p?x[3]+" د.ع":"💡 سعر الملزمة عند التواصل")+'</small></div><div class="qty"><button onclick="ch('+k+',1)">+</button>'+cart[k]+'<button onclick="ch('+k+',-1)">−</button></div></div>'}).join("");document.getElementById("total").innerHTML="مجموع المواد المسعرة: "+total.toLocaleString()+" دينار"+(has?'<div class="note" style="margin-top:8px">💡 سعر الملزمة عند التواصل، وما محسوب بالمجموع</div>':"");let name=document.getElementById("custName").value.trim();localStorage.setItem("himamName",name);let m="مرحباً مكتبة هِمَم"+(name?"، أني "+name:"")+"، أريد أطلب:\n"+lines.join("\n")+"\nمجموع المواد المسعرة: "+total.toLocaleString()+" دينار"+(has?"\nملاحظة: سعر الملزمة عند التواصل":"");document.getElementById("send").href="https://wa.me/9647822529582?text="+encodeURIComponent(m)}
 function openCart(){renderCart();document.getElementById("drawer").classList.add("open");document.getElementById("shade").classList.add("open")}
 function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("shade").classList.remove("open")}
-function shareSite(){if(navigator.share)navigator.share({title:"مكتبة هِمَم",text:"موقع مكتبة هِمَم للملازم والقرطاسية",url:location.href});else{navigator.clipboard.writeText(location.href);toast("✓ تم نسخ رابط الموقع")}}
+function shareSite(){if(navigator.share)navigator.share({title:"مكتبة هِمَم",text:"موقع مكتبة هِمَم للملازم والكتب والروايات والقرطاسية",url:location.href});else{navigator.clipboard.writeText(location.href);toast("✓ تم نسخ رابط الموقع")}}
 document.getElementById("q").oninput=show;
 document.getElementById("custName").value=localStorage.getItem("himamName")||"";
 document.getElementById("custName").oninput=renderCart;
-save();
+save();show();
 fetch("https://docs.google.com/spreadsheets/d/1-nggPMkyo-mTyG80G2AUn6WRN-xmAjajTBPWGu-kQeQ/gviz/tq?tqx=out:csv").then(r=>r.text()).then(t=>{items=parse(t).slice(1).filter(x=>x[1]).map(x=>[x[0].trim(),x[1].trim(),(x[2]||"").trim(),(x[3]||"").trim(),(x[4]||"").trim()]);show()});
 let cv=document.getElementById("bg"),ctx=cv.getContext("2d"),ps=[];
 function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
 for(let i=0;i<70;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.4,s:Math.random()*.45+.12,o:Math.random()*.7+.2});
 (function loop(){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle="rgba(240,212,122,"+p.o+")";ctx.fill();p.y-=p.s;if(p.y<-4){p.y=cv.height+4;p.x=Math.random()*cv.width}});requestAnimationFrame(loop)})();
+let deferredPrompt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isInstalled=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const installBtn=document.getElementById("installBtn");
+if(isInstalled)installBtn.style.display="none";
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
+installBtn.onclick=async()=>{
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;installBtn.style.display="none"}
+  else if(isIOS)alert("للتثبيت بالآيفون:\n1) افتح الموقع بسفاري\n2) اضغط زر المشاركة ⬆️\n3) اختر: إضافة إلى الشاشة الرئيسية");
+  else alert("افتح قائمة المتصفح ⋮ واختر: تثبيت التطبيق");
+};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
-</html>
